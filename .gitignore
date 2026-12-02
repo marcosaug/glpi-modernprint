@@ -1,0 +1,6 @@
+*.bkp*
+*.tar.gz
+*.zip
+*.log
+.DS_Store
+Thumbs.db
