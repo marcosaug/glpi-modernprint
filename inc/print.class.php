@@ -32,31 +32,31 @@ class PluginModernprintPrint extends CommonGLPI {
             $fullUrl    = htmlspecialchars($baseUrl . '&mode=full', ENT_QUOTES, 'UTF-8');
 
             echo '<div class="card my-3 shadow-sm"><div class="card-body py-4">';
-            echo '<h3 class="card-title text-center mb-4"><i class="fas fa-print me-2 text-primary"></i>Selecione o Modelo de Impressao - Chamado #' . $id . '</h3>';
+            echo '<h3 class="card-title text-center mb-4"><i class="fas fa-print me-2 text-primary"></i>Selecione o Modelo de Impressão - Chamado #' . $id . '</h3>';
             echo '<div class="row g-3 justify-content-center">';
 
             echo '<div class="col-12 col-md-4">';
             echo '<div class="card h-100 border-primary">';
             echo '<div class="card-body text-center d-flex flex-column justify-content-between">';
             echo '<div><h4 class="text-primary mb-2"><i class="fas fa-laptop-medical me-1"></i> 1. Recolhimento de Dispositivo</h4>';
-            echo '<p class="text-muted small">Comprovante enxuto com dados do chamado, equipamentos vinculados, tarefas de recolhimento e assinatura do responsavel no local.</p></div>';
+            echo '<p class="text-muted small">Comprovante enxuto com dados do chamado, equipamentos vinculados, tarefas de recolhimento e assinatura do responsável no local.</p></div>';
             echo '<a href="' . $pickupUrl . '" target="_blank" class="btn btn-outline-primary fw-bold w-100 mt-2"><i class="fas fa-file-signature me-1"></i> Imprimir Recolhimento</a>';
             echo '</div></div></div>';
 
             echo '<div class="col-12 col-md-4">';
             echo '<div class="card h-100 border-primary">';
             echo '<div class="card-body text-center d-flex flex-column justify-content-between">';
-            echo '<div><h4 class="text-primary mb-2"><i class="fas fa-clipboard-check me-1"></i> 2. Liberacao de Equipamento</h4>';
-            echo '<p class="text-muted small">Canhoto de balcao (meia folha com linha de corte) para entrega ao usuario, com situacao do equipamento e assinatura.</p></div>';
-            echo '<a href="' . $releaseUrl . '" target="_blank" class="btn btn-outline-primary fw-bold w-100 mt-2"><i class="fas fa-receipt me-1"></i> Imprimir Liberacao</a>';
+            echo '<div><h4 class="text-primary mb-2"><i class="fas fa-clipboard-check me-1"></i> 2. Liberação de Equipamento</h4>';
+            echo '<p class="text-muted small">Canhoto de balcão (meia folha com linha de corte) para entrega ao usuário, com situação do equipamento e assinatura.</p></div>';
+            echo '<a href="' . $releaseUrl . '" target="_blank" class="btn btn-outline-primary fw-bold w-100 mt-2"><i class="fas fa-receipt me-1"></i> Imprimir Liberação</a>';
             echo '</div></div></div>';
 
             echo '<div class="col-12 col-md-4">';
             echo '<div class="card h-100 border-primary">';
             echo '<div class="card-body text-center d-flex flex-column justify-content-between">';
-            echo '<div><h4 class="text-primary mb-2"><i class="fas fa-file-alt me-1"></i> 3. Copia Completa do Atendimento</h4>';
-            echo '<p class="text-muted small">Relatorio tecnico completo com historico de acompanhamentos, tarefas, solucao e anexos em cada etapa.</p></div>';
-            echo '<a href="' . $fullUrl . '" target="_blank" class="btn btn-primary fw-bold w-100 mt-2"><i class="fas fa-print me-1"></i> Imprimir Copia Completa</a>';
+            echo '<div><h4 class="text-primary mb-2"><i class="fas fa-file-alt me-1"></i> 3. Cópia Completa do Atendimento</h4>';
+            echo '<p class="text-muted small">Relatório técnico completo com histórico de acompanhamentos, tarefas, solução e anexos em cada etapa.</p></div>';
+            echo '<a href="' . $fullUrl . '" target="_blank" class="btn btn-primary fw-bold w-100 mt-2"><i class="fas fa-print me-1"></i> Imprimir Cópia Completa</a>';
             echo '</div></div></div>';
 
             echo '</div></div></div>';
@@ -329,7 +329,7 @@ class PluginModernprintPrint extends CommonGLPI {
 
         $docHeading = $isPickup
             ? 'TERMO DE RECOLHIMENTO DE EQUIPAMENTO'
-            : 'RELATORIO COMPLETO DE ATENDIMENTO';
+            : 'RELATÓRIO COMPLETO DE ATENDIMENTO';
 
         $accentColor = $isPickup ? '#1e3a8a' : '#1d4ed8';
         $badgeBg     = '#eff6ff';
@@ -341,7 +341,7 @@ class PluginModernprintPrint extends CommonGLPI {
             'UTF-8'
         );
         $switchModeLabel = $isPickup
-            ? 'Mudar para Copia Completa'
+            ? 'Mudar para Cópia Completa'
             : 'Mudar para Recolhimento';
         if ($isRelease) {
             $mesesPt = [
@@ -372,7 +372,7 @@ class PluginModernprintPrint extends CommonGLPI {
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Liberacao de Equipamento - OS <?php echo $id . ' / ' . $anoOs; ?></title>
+    <title>Liberação de Equipamento - OS <?php echo $id . ' / ' . $anoOs; ?></title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -453,7 +453,7 @@ class PluginModernprintPrint extends CommonGLPI {
         .rel-date {
             text-align: center;
             font-size: 12px;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
         }
         .rel-sign {
             width: 58%;
@@ -464,7 +464,7 @@ class PluginModernprintPrint extends CommonGLPI {
             font-size: 12px;
         }
         .cut-line {
-            margin-top: 22px;
+            margin-top: 14px;
             border-top: 1px dashed #64748b;
             text-align: center;
             font-size: 10px;
@@ -472,10 +472,11 @@ class PluginModernprintPrint extends CommonGLPI {
             padding-top: 3px;
         }
         @media print {
-            @page { size: A4 portrait; margin: 8mm; }
+            @page { size: A4 portrait; margin: 6mm 8mm; }
             body { background: #fff; }
             .toolbar { display: none !important; }
-            .sheet { margin: 0; padding: 0; max-width: 100%; box-shadow: none; }
+	    .sheet { margin: 0; padding: 0; max-width: 100%; box-shadow: none; }
+	    #release-copy-2 { margin-top: 12px !important; }	
         }
     </style>
 </head>
@@ -560,8 +561,6 @@ class PluginModernprintPrint extends CommonGLPI {
             if (!twoCb || !copy2) return;
             if (twoCb.checked) {
                 copy2.innerHTML = copy1.innerHTML;
-                var cut2 = copy2.querySelector('.cut-line');
-                if (cut2) cut2.style.display = 'none';
             } else {
                 copy2.innerHTML = '';
             }
@@ -893,15 +892,17 @@ class PluginModernprintPrint extends CommonGLPI {
         <div class="meta-grid">
             <div class="meta-item"><span class="meta-label">Tipo</span><span class="meta-val"><?php echo $typeLabel; ?></span></div>
             <div class="meta-item"><span class="meta-label">Categoria</span><span class="meta-val"><?php echo htmlspecialchars((string)$categoryName, ENT_QUOTES, 'UTF-8'); ?></span></div>
-            <div class="meta-item"><span class="meta-label">Localizacao / Setor</span><span class="meta-val"><?php echo htmlspecialchars((string)$locationName, ENT_QUOTES, 'UTF-8'); ?></span></div>
+            <div class="meta-item"><span class="meta-label">Localização / Setor</span><span class="meta-val"><?php echo htmlspecialchars((string)$locationName, ENT_QUOTES, 'UTF-8'); ?></span></div>
 
             <div class="meta-item"><span class="meta-label">Data de Abertura</span><span class="meta-val"><?php echo $openDate; ?></span></div>
-            <div class="meta-item"><span class="meta-label">Requerente / Responsavel</span><span class="meta-val"><?php echo $reqStr; ?></span></div>
-            <div class="meta-item"><span class="meta-label">Tecnico Responsavel</span><span class="meta-val"><?php echo $techStr; ?></span></div>
+            <div class="meta-item"><span class="meta-label">Requerente / Responsável</span><span class="meta-val"><?php echo $reqStr; ?></span></div>
+            <div class="meta-item"><span class="meta-label">Tecnico Responsável</span><span class="meta-val"><?php echo $techStr; ?></span></div>
 
-            <?php if (!$isPickup) { ?>
+	    <?php if (!$isPickup) { ?>
+		<!--
                 <div class="meta-item"><span class="meta-label">Prioridade</span><span class="meta-val"><?php echo $priorityName; ?></span></div>
-                <div class="meta-item"><span class="meta-label">Prazo (SLA)</span><span class="meta-val"><?php echo $dueDate; ?></span></div>
+		<div class="meta-item"><span class="meta-label">Prazo (SLA)</span><span class="meta-val"><?php echo $dueDate; ?></span></div>
+		-->
                 <div class="meta-item"><span class="meta-label">Data de Solucao</span><span class="meta-val"><?php echo $solveDate; ?></span></div>
             <?php } ?>
         </div>
@@ -928,9 +929,9 @@ class PluginModernprintPrint extends CommonGLPI {
             </table>
         <?php } ?>
 
-        <div class="section-title"><?php echo $isPickup ? 'Defeito Relatado / Motivo do Recolhimento' : 'Descricao da Solicitacao'; ?></div>
+        <div class="section-title"><?php echo $isPickup ? 'Defeito Relatado / Motivo do Recolhimento' : 'Descrição da Solicitação'; ?></div>
         <div class="desc-box">
-            <?php echo $cleanDesc !== '' ? $cleanDesc : '<em style="color:#475569;">Sem descricao informada.</em>'; ?>
+            <?php echo $cleanDesc !== '' ? $cleanDesc : '<em style="color:#475569;">Sem descrição informada.</em>'; ?>
         </div>
 
         <?php $ticketAtts = $attachmentsByParent['Ticket'][$id] ?? []; ?>
@@ -965,21 +966,21 @@ class PluginModernprintPrint extends CommonGLPI {
             <?php } ?>
 
             <div class="manual-notes">
-                <strong>Observacoes / Estado Fisico e Acessorios Recolhidos (cabos, fontes, toners, etc.):</strong>
+                <strong>Observações / Estado Físico e Acessórios Recolhidos (cabos, fontes, toners, etc.):</strong>
             </div>
 
             <div class="pickup-note">
-                Declaro estar ciente do recolhimento do(s) equipamento(s) acima descrito(s) pela equipe tecnica de TI.
+                Declaro estar ciente do recolhimento do(s) equipamento(s) acima descrito(s) pela equipe técnica de TI.
             </div>
 
             <div class="sign-single">
                 <div class="sign-line">
-                    Assinatura e Carimbo / Matricula do Responsavel no Local
+                    Assinatura e Carimbo / Matrícula do Responsável no Local
                 </div>
             </div>
         <?php } else { ?>
             <?php if (!empty($timeline)) { ?>
-                <div class="section-title">Historico de Atendimento (Acompanhamentos, Tarefas e Solucao)</div>
+                <div class="section-title">Histórico de Atendimento (Acompanhamentos, Tarefas e Solução)</div>
                 <?php foreach ($timeline as $item) { ?>
                     <?php
                     $kind      = $item['kind'];
@@ -1018,8 +1019,8 @@ class PluginModernprintPrint extends CommonGLPI {
             <?php } ?>
 
             <div class="sign-dual">
-                <div class="sign-line">Assinatura do Tecnico Responsavel</div>
-                <div class="sign-line">Assinatura / Ciencia na Entrega ao Usuario</div>
+                <div class="sign-line">Assinatura do Técnico Responsável</div>
+                <div class="sign-line">Assinatura / Ciência na entrega ao usuário</div>
             </div>
         <?php } ?>
 
