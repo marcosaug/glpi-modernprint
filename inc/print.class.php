@@ -363,7 +363,61 @@ class PluginModernprintPrint extends CommonGLPI {
                     $equipDocs[] = $la['details'];
                 }
             }
-            $equipStr = !empty($equipNomes) ? implode(' / ', $equipNomes) : (string)($fields['name'] ?? '');
+
+            if (!empty($equipNomes)) {
+                $equipStr = implode(' / ', $equipNomes);
+            } else {
+                // 1. Tenta extrair linha explícita "Equipamento: ..." da descrição
+                $rawDescText = trim(strip_tags(html_entity_decode((string)($fields['content'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+                $equipStr = '';
+
+                if (preg_match('/^(?:Equipamento|Dispositivo|Aparelho)\s*:\s*([^\r\n]+)/im', $rawDescText, $mEquip)) {
+                    $valEquip = trim($mEquip[1]);
+                    if ($valEquip !== '' && $valEquip !== '-') {
+                        $equipStr = $valEquip;
+                    }
+		}
+
+                // 2. Busca palavras-chave APENAS no título e na categoria (evita falso positivo com o campo "Telefone:" da descrição)
+                if ($equipStr === '') {
+                    $searchText = mb_strtolower(
+                        ($fields['name'] ?? '') . ' ' . $categoryName,
+                        'UTF-8'
+                    );
+
+                    $keywords = [
+                        'Notebook'        => ['notebook', 'laptop', 'ultrabook', 'macbook'],
+                        'Desktop'         => ['desktop', 'computador', 'gabinete', 'cpu', 'micro', 'microcomputador', 'all in one', 'all-in-one', 'pc'],
+                        'Impressora'      => ['impressora', 'multifuncional', 'laserjet', 'ecotank', 'epson', 'brother', 'hp laser', 'ricoh', 'kyocera'],
+                        'Monitor'         => ['monitor', 'tela'],
+                        'Nobreak'         => ['nobreak', 'no-break', 'ups'],
+                        'Estabilizador'   => ['estabilizador', 'modulo isolador', 'módulo isolador'],
+                        'Scanner'         => ['scanner'],
+                        'Switch / Rede'   => ['switch', 'roteador', 'access point', 'mikrotik', 'ubiquiti', 'unifi'],
+                        'Telefone / VoIP' => ['ramal', 'voip', 'aparelho telefonico', 'aparelho telefônico', 'telefone ip'],
+                    ];
+
+                    $detected = [];
+                    foreach ($keywords as $label => $terms) {
+                        foreach ($terms as $term) {
+                            // \b exige palavra inteira (evita que "pc" dê match em "opção", por exemplo)
+                            if (preg_match('/\b' . preg_quote($term, '/') . '\b/u', $searchText)) {
+                                $detected[] = $label;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (!empty($detected)) {
+                        $equipStr = implode(' / ', array_unique($detected));
+                    } else {
+                        // 3. Último recurso: mantém o título do chamado
+                        $equipStr = (string)($fields['name'] ?? '');
+                    }
+                }
+
+            }
+
             $patSerStr = !empty($equipDocs) ? implode(' / ', $equipDocs) : '-';
 
             header('Content-Type: text/html; charset=utf-8');
@@ -488,7 +542,7 @@ class PluginModernprintPrint extends CommonGLPI {
             <label><input type="radio" name="sit_opt" value="peca"> Aguardando peca</label>
 	    <label><input type="radio" name="sit_opt" value="sem"> Devolvendo sem solucao</label>
             <label style="margin-left: 8px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.3);">
-                <input type="checkbox" id="opt-two-copies"> <strong>2 vias na mesma folha</strong>
+                <input type="checkbox" id="opt-two-copies" checked> <strong>2 vias na mesma folha</strong>
             </label>
             <span style="opacity:0.75;">(Dica: clique nos campos da tabela para editar antes de imprimir)</span>
         </div>
@@ -580,7 +634,9 @@ class PluginModernprintPrint extends CommonGLPI {
         }
         if (copy1) {
             copy1.addEventListener('input', syncCopies);
-        }
+	}
+	// Gera a segunda via imediatamente ao abrir a pagina
+	syncCopies();
     })();
     </script>
 
