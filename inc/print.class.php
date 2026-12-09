@@ -539,8 +539,9 @@ class PluginModernprintPrint extends CommonGLPI {
         <div class="toolbar-opts">
             <strong>Situacao:</strong>
             <label><input type="radio" name="sit_opt" value="bom" checked> Bom para o uso</label>
-            <label><input type="radio" name="sit_opt" value="peca"> Aguardando peca</label>
-	    <label><input type="radio" name="sit_opt" value="sem"> Devolvendo sem solucao</label>
+            <label><input type="radio" name="sit_opt" value="peca"> Aguardando peça</label>
+	    <label><input type="radio" name="sit_opt" value="sem"> Devolvendo sem solução</label>
+            <label><input type="radio" name="sit_opt" value="desc"> Descontinuar</label>
             <label style="margin-left: 8px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.3);">
                 <input type="checkbox" id="opt-two-copies" checked> <strong>2 vias na mesma folha</strong>
             </label>
@@ -586,7 +587,8 @@ class PluginModernprintPrint extends CommonGLPI {
                 <td class="rel-val">
                     <div class="sit-line" id="sit-bom">( x ) Bom para o uso</div>
                     <div class="sit-line" id="sit-peca">( &nbsp; ) Aguardando pe&ccedil;a</div>
-                    <div class="sit-line" id="sit-sem">( &nbsp; ) Devolvendo sem a solu&ccedil;&atilde;o do problema</div>
+		    <div class="sit-line" id="sit-sem">( &nbsp; ) Devolvendo sem a solu&ccedil;&atilde;o do problema</div>
+                    <div class="sit-line" id="sit-desc">( &nbsp; ) Descontinuar</div>
                 </td>
             </tr>
         </table>
@@ -624,7 +626,8 @@ class PluginModernprintPrint extends CommonGLPI {
             radio.addEventListener('change', function () {
                 document.getElementById('sit-bom').innerHTML  = (this.value === 'bom'  ? '( x )' : '( &nbsp; )') + ' Bom para o uso';
                 document.getElementById('sit-peca').innerHTML = (this.value === 'peca' ? '( x )' : '( &nbsp; )') + ' Aguardando pe&ccedil;a';
-                document.getElementById('sit-sem').innerHTML  = (this.value === 'sem'  ? '( x )' : '( &nbsp; )') + ' Devolvendo sem a solu&ccedil;&atilde;o do problema';
+		document.getElementById('sit-sem').innerHTML  = (this.value === 'sem'  ? '( x )' : '( &nbsp; )') + ' Devolvendo sem a solu&ccedil;&atilde;o do problema';
+		document.getElementById('sit-desc').innerHTML = (this.value === 'desc' ? '( x )' : '( &nbsp; )') + ' Descontinuar';
                 syncCopies();
             });
         });
